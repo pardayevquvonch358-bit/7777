@@ -578,7 +578,7 @@ async def health(request):
     return web.json_response({"status": "ok", "service": "Qorbobo Sovgasi Bot"})
 
 async def mini_app(request):
-    app_file = os.path.join(os.path.dirname(__file__), "webapp", "index.html")
+     app_file = os.path.join(os.path.dirname(__file__), "index.html")
     if not os.path.isfile(app_file):
         raise web.HTTPNotFound(text="Mini App fayli topilmadi.")
     return web.FileResponse(app_file, headers={"Cache-Control": "no-cache"})
