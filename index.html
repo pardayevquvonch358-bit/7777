@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<title>Qorbobo sovg‘asi — Archa sari</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#081626;--panel:#142a40;--gold:#ffd66e;--muted:#b8c8d8;--green:#39c982}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#315778 0,transparent 42%),var(--bg);color:#fff;font:16px system-ui,-apple-system,Segoe UI,sans-serif;padding:16px 13px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto}
+.hero{padding:19px 16px;border:1px solid #806a38;border-radius:23px;background:linear-gradient(145deg,#234764,#10243a);text-align:center;box-shadow:0 14px 35px #0005}
+.hero .santa{font-size:49px}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2px}.hero h1{font-size:25px;margin:5px 0}.hero p{margin:0;color:#d4e1ed;font-size:13px}
+.panel{margin-top:14px;padding:16px;border-radius:20px;background:var(--panel);border:1px solid #294760}
+.panel h2{font-size:18px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px;line-height:1.45}
+.gamehead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.pill{background:#0b1c2c;border:1px solid #35516a;border-radius:99px;padding:7px 11px;font-size:12px;color:var(--gold);font-weight:800}
+.scene{height:340px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#0a2442,#16436a 65%,#d8efff 65%,#f4fbff);border:1px solid #45647d}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.8px);background-size:31px 29px;opacity:.55}
+.moon{position:absolute;right:23px;top:18px;font-size:32px}
+.tree{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);width:205px;height:280px;clip-path:polygon(50% 0,62% 20%,58% 20%,76% 40%,68% 40%,92% 64%,72% 64%,100% 88%,0 88%,28% 64%,8% 64%,32% 40%,24% 40%,42% 20%,38% 20%);background:linear-gradient(90deg,#07552f,#12a35b 50%,#064426);filter:drop-shadow(0 5px 4px #0018)}
+.trunk{position:absolute;bottom:0;left:calc(50% - 17px);width:34px;height:54px;background:#80502b;border-radius:5px}
+.star{position:absolute;left:50%;top:39px;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 0 9px #ffe56b)}
+.orbit{position:absolute;left:50%;bottom:41px;width:255px;height:245px;transform:translateX(-50%);border:2px dashed #e9d37a66;border-radius:50%}
+.santa-runner{position:absolute;left:calc(50% - 26px);top:75px;font-size:39px;z-index:5;transition:top .55s ease,left .55s ease;filter:drop-shadow(0 3px 3px #0007)}
+.friend{position:absolute;left:calc(50% + 70px);bottom:23px;font-size:32px;z-index:6;transition:bottom .55s ease,left .55s ease;filter:drop-shadow(0 3px 3px #0007)}
+.gift{position:absolute;font-size:20px;z-index:4;animation:pop .45s ease both;filter:drop-shadow(0 2px 3px #0007)}
+@keyframes pop{from{transform:scale(.1) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.snowground{position:absolute;bottom:0;left:0;right:0;height:23px;background:#f4fbff}
+.progressrow{display:flex;justify-content:space-between;align-items:center;margin:12px 0 7px;font-size:13px}
+.track{height:10px;background:#091827;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#1ac77d,#ffe27a);transition:width .35s}
+.question{font-size:17px;font-weight:800;line-height:1.4;margin:12px 0}
+.answers{display:grid;gap:9px}
+.answer{width:100%;text-align:left;padding:13px 14px;border:1px solid #3a5871;border-radius:13px;background:#0d2033;color:#fff;font-size:15px;font-weight:650}
+.answer:disabled{opacity:.75}.answer.correct{background:#105b42;border-color:#41d69a}.answer.wrong{background:#642d38;border-color:#ef8994}
+.feedback{min-height:24px;margin-top:9px;font-size:13px;font-weight:700;color:var(--gold)}
+.action{width:100%;border:0;border-radius:14px;padding:14px 16px;background:linear-gradient(90deg,#e9c45c,#ffe9a2);color:#1b2a3a;font-size:16px;font-weight:900;margin-top:12px}
+.action.secondary{background:#203d57;color:white;border:1px solid #45647d}
+.hidden{display:none!important}
+.result{text-align:center;padding:12px 4px}.result .big{font-size:48px}.result h2{font-size:23px;color:var(--gold)}
+.foot{text-align:center;color:#8299af;font-size:11px;margin:16px 0}
+</style>
+</head>
+<body><main>
+<section class="hero"><div class="santa">🎅🎄</div><div class="eyebrow">YANGI YIL SARGUZASHTI</div><h1>Qorbobo archaga yo‘l olmoqda!</h1><p>10 ta savolga javob ber, do‘sting archa bo‘ylab yuqoriga ko‘tarilsin!</p></section>
+
+<section class="panel">
+ <div class="gamehead"><h2>🎁 Archa sari poyga</h2><span class="pill" id="scorePill">0 / 10 to‘g‘ri</span></div>
+ <div class="scene" id="scene">
+  <div class="stars"></div><div class="moon">🌙</div><div class="star">⭐</div>
+  <div class="tree"></div><div class="trunk"></div><div class="orbit"></div>
+  <div class="santa-runner" id="santa">🎅</div><div class="friend" id="friend">🧑</div><div class="snowground"></div>
+ </div>
+ <div class="progressrow"><span>Do‘stingning archa bo‘ylab ko‘tarilishi</span><b id="heightText">0 / 10 pog‘ona</b></div>
+ <div class="track"><div class="bar" id="bar"></div></div>
+ <p class="muted" id="sceneHint">Har bir to‘g‘ri javob do‘stingni bir pog‘ona yuqoriga olib chiqadi. Qorbobo esa archa atrofida aylanib, sovg‘alar qoldiradi!</p>
+</section>
+
+<section class="panel" id="quizPanel">
+ <div class="gamehead"><h2>🧠 Savol <span id="qNum">1</span>/10</h2><span class="pill">🎄 Yangi yil testi</span></div>
+ <div class="question" id="question">Savol yuklanmoqda...</div>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <button class="action hidden" id="nextBtn">Keyingi savol ➜</button>
+</section>
+
+<section class="panel result hidden" id="resultPanel">
+ <div class="big" id="resultEmoji">🏆</div><h2 id="resultTitle">Ajoyib natija!</h2>
+ <p id="resultText" class="muted"></p>
+ <button class="action" id="restart">🔄 Qayta o‘ynash</button>
+ <button class="action secondary" id="share">📨 Natijani do‘stga yuborish</button>
+</section>
+<p class="foot">QORBOBO SOVG‘ASI • Har bir to‘g‘ri javob — yana bir pog‘ona va bir sovg‘a!</p>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#10243a');tg.setBackgroundColor('#081626')}catch(e){}}
+const questions=[
+ {q:"Muchal hisobida 12 yillik davr qanday ataladi?",a:["Muchal","Asr","Fasl","Hafta"],c:0},
+ {q:"Muchal yilining birinchi hayvoni qaysi?",a:["Sigir","Sichqon","Yo‘lbars","Quyon"],c:1},
+ {q:"Sichqon yilidan keyin qaysi yil keladi?",a:["Quyon","Ajdar","Sigir","Ilon"],c:2},
+ {q:"Quyon yilidan keyin qaysi muchal keladi?",a:["Ajdar","Ilon","Ot","Qo‘y"],c:0},
+ {q:"Muchal ketma-ketligida Ot yilidan keyin qaysi hayvon keladi?",a:["Maymun","Qo‘y","It","To‘ng‘iz"],c:1},
+ {q:"Muchal taqvimida jami nechta hayvon bor?",a:["10 ta","11 ta","12 ta","13 ta"],c:2},
+ {q:"Yangi yil bayrami qaysi sanada nishonlanadi?",a:["25-dekabr","31-dekabr","1-yanvar","14-yanvar"],c:2},
+ {q:"Qish faslidan keyin qaysi fasl keladi?",a:["Yoz","Bahor","Kuz","Qish"],c:1},
+ {q:"Archa bezagida ko‘p ishlatiladigan yaltirab turuvchi bezak nima?",a:["Girlyanda","Daftar","Chizg‘ich","Soyabon"],c:0},
+ {q:"Qorbobo sovg‘alarini odatda nimaga solib olib keladi?",a:["Savatga","Maktab sumkasiga","Qopga","Jomadonga"],c:2}
+];
+let index=0,score=0,locked=false,orbitStep=0;
+const $=id=>document.getElementById(id);
+function placeSanta(){orbitStep++;const angle=orbitStep*Math.PI/3;const x=50+Math.cos(angle)*29;const y=42+Math.sin(angle)*27;$('santa').style.left=`calc(${x}% - 20px)`;$('santa').style.top=`${Math.max(8,Math.min(230,y*0.75))}px`;}
+function addGift(n){const scene=$('scene');const g=document.createElement('div');g.className='gift';g.textContent=['🎁','🎀','🧸','🎁','🔔'][n%5];const spots=[[31,60],[63,54],[39,39],[58,28],[27,28],[68,68],[48,18],[18,48],[75,43],[50,72]];const p=spots[n%spots.length];g.style.left=p[0]+'%';g.style.top=p[1]+'%';scene.appendChild(g);}
+function render(){locked=false;$('qNum').textContent=index+1;$('question').textContent=questions[index].q;$('answers').innerHTML='';$('feedback').textContent='';$('nextBtn').classList.add('hidden');questions[index].a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>choose(i,b);$('answers').appendChild(b)});}
+function choose(choice,btn){if(locked)return;locked=true;const q=questions[index];[...$('answers').children].forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct')});if(choice===q.c){score++;$('feedback').textContent='✅ To‘g‘ri! Do‘sting bir pog‘ona ko‘tarildi, Qorbobo sovg‘a qoldirdi!';$('friend').style.bottom=(23+score*23)+'px';$('friend').style.left=`calc(50% + ${Math.max(8,70-score*5)}px)`;addGift(score-1);$('scorePill').textContent=score+' / 10 to‘g‘ri';$('heightText').textContent=score+' / 10 pog‘ona';$('bar').style.width=(score*10)+'%';$('sceneHint').textContent='Zo‘r! Do‘sting archa bo‘ylab '+score+' pog‘ona yuqoriladi.';}else{$('feedback').textContent='❄️ Bu safar noto‘g‘ri. To‘g‘ri javob yashil rangda ko‘rsatildi.';btn.classList.add('wrong');}
+placeSanta();$('nextBtn').textContent=index===9?'Natijani ko‘rish 🏆':'Keyingi savol ➜';$('nextBtn').classList.remove('hidden');}
+$('nextBtn').onclick=()=>{if(index<9){index++;render()}else finish()};
+function finish(){ $('quizPanel').classList.add('hidden');$('resultPanel').classList.remove('hidden');const title=score===10?'Mukammal natija!':score>=7?'Ajoyib natija!':score>=4?'Yaxshi harakat!':'Yana urinib ko‘r!';$('resultTitle').textContent=title;$('resultEmoji').textContent=score===10?'👑🎄':score>=7?'🏆🎁':score>=4?'🎅⭐':'🎄';$('resultText').textContent=`Do‘sting 10 ta savoldan ${score} tasiga to‘g‘ri javob berdi va archa bo‘ylab ${score} pog‘ona ko‘tarildi. Qorbobo ${score} ta sovg‘a qoldirdi!`;}
+$('restart').onclick=()=>{index=0;score=0;orbitStep=0;$('resultPanel').classList.add('hidden');$('quizPanel').classList.remove('hidden');$('scene').querySelectorAll('.gift').forEach(x=>x.remove());$('friend').style.bottom='23px';$('friend').style.left='calc(50% + 70px)';$('santa').style.left='calc(50% - 26px)';$('santa').style.top='75px';$('scorePill').textContent='0 / 10 to‘g‘ri';$('heightText').textContent='0 / 10 pog‘ona';$('bar').style.width='0%';$('sceneHint').textContent='Har bir to‘g‘ri javob do‘stingni bir pog‘ona yuqoriga olib chiqadi. Qorbobo esa archa atrofida aylanib, sovg‘alar qoldiradi!';render()};
+$('share').onclick=()=>{const text=`🎅 Qorbobo sovg‘asi: do‘stim 10 ta savoldan ${score} tasiga to‘g‘ri javob berdi va archa bo‘ylab ${score} pog‘ona ko‘tarildi!`;const url='https://t.me/share/url?url='+encodeURIComponent('https://t.me/Qorbobo_sovgasibot')+'&text='+encodeURIComponent(text);if(tg?.openTelegramLink)tg.openTelegramLink(url);else if(navigator.share)navigator.share({text,url});else alert(text)};
+render();
+</script>
+</body></html>
